@@ -1,9 +1,9 @@
 name: Deploy blog
 
 on:
-  schedule:
-    # UTC 20:00 = 北京时间 04:00
-    - cron: "0 20 * * *"
+  push:
+    branches: [main]
+    paths: ['published/**']
   workflow_dispatch:
 
 permissions:
@@ -28,46 +28,22 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Fetch content from Gitee
-        env:
-          GITEE_DEPLOY_KEY: ${{ secrets.GITEE_DEPLOY_KEY }}
-        run: |
-          set -eu
-          install -m 700 -d ~/.ssh
-          printf '%s\n' "$GITEE_DEPLOY_KEY" > ~/.ssh/id_ed25519
-          chmod 600 ~/.ssh/id_ed25519
-          ssh-keyscan -t ed25519 gitee.com >> ~/.ssh/known_hosts 2>/dev/null
-
-          git clone --single-branch \
-            git@gitee.com:calm-capibara/notes.git "$RUNNER_TEMP/vault"
-
-          if [ ! -d "$RUNNER_TEMP/vault/blog" ]; then
-            echo "::error::Gitee 仓库里没有 blog/ 目录"
-            exit 1
-          fi
-
-          mkdir -p content
-          cp -a "$RUNNER_TEMP/vault/blog/." content/
-          find content \( -name '.DS_Store' -o -name '*.bak' -o -name '*.tmp' \) -delete
-
-      - name: Restore article dates from Git
+      - name: Prepare Quartz content with original Git dates
         run: |
           python3 - <<'PY'
+          import json
           import os
-          import subprocess
+          import shutil
           from pathlib import Path
 
-          vault = Path(os.environ["RUNNER_TEMP"]) / "vault"
-          for article in Path("content").rglob("*.md"):
-              source = Path("blog") / article.relative_to("content")
-              timestamp = subprocess.check_output(
-                  ["git", "-C", str(vault), "log", "-1", "--format=%ct", "--", str(source)],
-                  text=True,
-              ).strip()
-              if not timestamp:
-                  raise RuntimeError(f"No Git commit date found for {source}")
-              modified = int(timestamp)
-              os.utime(article, (modified, modified))
+          source = Path("published")
+          dates = json.loads((source / "dates.json").read_text())
+          content = Path("content")
+          shutil.copytree(source, content, ignore=shutil.ignore_patterns("dates.json"))
+          for article in content.rglob("*"):
+              if article.suffix.lower() == ".md":
+                  modified = dates[str(article.relative_to(content))]
+                  os.utime(article, (modified, modified))
           PY
 
       - run: npm ci
