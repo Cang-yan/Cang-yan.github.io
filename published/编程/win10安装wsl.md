@@ -54,7 +54,7 @@ dism .exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linu
 2. 打开程序
 3. 点击“启用或关闭 Windows 功能”
 
-![启用Windows功能](assets/win10安装wsl/wsl-1-enable-windows-feature.png)
+![启用Windows功能](../asset/wsl-1-enable-windows-feature.png)
 
 4. 找到并点击方框 “适用于 Linux 的 Windows 子系统”
     1. **只选择 Linux 子系统**，选好后点 **确定**
@@ -62,7 +62,7 @@ dism .exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linu
     3. **收藏我的文章**
     4. **重启电脑**
 
-![Linux 子系统](assets/win10安装wsl/wsl-2-linux-subsystem.png)
+![Linux 子系统](../asset/wsl-2-linux-subsystem.png)
 
 > **收藏本文，防止迷路。重启电脑后，开始步骤二**
 
@@ -115,7 +115,7 @@ Linux系统的安装，不需要自己找资源。
 1. 打开 微软商店（Microsoft Store） 搜索 Linux 即可。
 2. 下载心仪版本，我用的是Ub22版的，各位同学随意。
 
-![Microsoft Store 中的 Linux 分发版的视图](assets/win10安装wsl/wsl-3-store-distros.png)
+![Microsoft Store 中的 Linux 分发版的视图](../asset/wsl-3-store-distros.png)
 
 3. 单击以下链接会打开每个分发版的 Microsoft Store 页面：  
     [Ubuntu 18.04 LTS](https://www.microsoft.com/store/apps/9N9TNGVNDL3Q)  

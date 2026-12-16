@@ -3,7 +3,7 @@
 https://github.com/powershell/powershell/releases
 
 
-![[image-20260315152957718.png]]
+![](../asset/image-20260315152957718.png)
 
 ## windows conda环境导出到无法联网的linux中
 
@@ -82,7 +82,7 @@ netsh int ipv4 set dynamic tcp start=49152 num=16384
 New-NetFirewallRule -DisplayName "WSL" -Direction Inbound  -InterfaceAlias "vEthernet (WSL)"  -Action Allow
 ```
 
-![[image-20260315225633559.png]]
+![](../asset/image-20260315225633559.png)
 
 
 
