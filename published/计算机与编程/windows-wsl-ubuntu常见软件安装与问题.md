@@ -1,3 +1,11 @@
+---
+title: windows-wsl-ubuntu常见软件安装与问题
+type: 技术笔记
+tags:
+- Windows
+- WSL
+- Ubuntu
+---
 # windows
 ## 终端预览与powershell7
 https://github.com/powershell/powershell/releases

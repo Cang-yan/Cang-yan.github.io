@@ -1,3 +1,13 @@
+---
+title: win10安装wsl
+source: Windows 10 安装 WSL 2 的详细教程
+platform: CSDN
+source_url: https://blog.csdn.net/qq_43268506/article/details/145841406
+type: 技术笔记
+tags:
+- Windows
+- WSL
+---
 参考链接：[Windows 10 安装 WSL 2 的详细教程](https://blog.csdn.net/qq_43268506/article/details/145841406)
 
 #### 目录
