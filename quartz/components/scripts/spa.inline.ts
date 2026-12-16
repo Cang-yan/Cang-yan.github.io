@@ -36,6 +36,16 @@ const getOpts = ({ target }: Event): { url: URL; scroll?: boolean } | undefined 
 }
 
 function notifyNav(url: FullSlug) {
+  // WebKit can report the mobile toggle as hidden during a page swap.
+  // Match Explorer's CSS breakpoint instead of waiting for layout.
+  if (window.matchMedia("(max-width: 800px)").matches) {
+    for (const explorer of document.querySelectorAll(".explorer.nav-files-container")) {
+      explorer.classList.add("collapsed")
+      explorer.setAttribute("aria-expanded", "false")
+    }
+    document.documentElement.classList.remove("mobile-no-scroll")
+  }
+
   const event: CustomEventMap["nav"] = new CustomEvent("nav", { detail: { url } })
   document.dispatchEvent(event)
 }
