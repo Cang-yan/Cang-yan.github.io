@@ -48,6 +48,7 @@ jobs:
 
       - run: npm ci
       - run: npx quartz build
+      - run: python3 .github/redirects.py
 
       - uses: actions/upload-pages-artifact@v5
         with:
