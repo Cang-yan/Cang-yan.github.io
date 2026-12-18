@@ -1,8 +1,7 @@
 ---
 title: 1985年《花花公子》访谈——Steve Jobs
-interviewee: Steve Jobs
-interviewer: 《花花公子》
-source: 《花花公子》
+author: 《花花公子》
+platform: 杂志
 type: 访谈摘录
 tags:
 - 个人计算机

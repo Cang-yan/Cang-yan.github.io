@@ -2,9 +2,6 @@
 title: 品类鼻祖破产后，Tipsy 们凭什么还能估值数十亿美金？
 author: 405游局
 byline: yilin
-interviewer: 筱宁
-interviewee: Patrick
-source: 405游局
 platform: 微信公众号
 source_url: https://mp.weixin.qq.com/s/sAKDW7NIPm50yScOVS5gMg
 type: 访谈
