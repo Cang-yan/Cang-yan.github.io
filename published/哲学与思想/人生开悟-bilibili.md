@@ -3,7 +3,6 @@ title: 人生开悟-bilibili
 platform: 哔哩哔哩
 type: 视频笔记
 tags:
-- 哲学
 - 自我同一性
 ---
 # 我是谁——自我同一性
